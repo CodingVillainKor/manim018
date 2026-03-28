@@ -582,6 +582,7 @@ class ManimConfig(MutableMapping):
             "enable_wireframe",
             "force_window",
             "no_latex_cleanup",
+            "multithread",
         ]:
             setattr(self, key, parser["CLI"].getboolean(key, fallback=False))
 
@@ -754,6 +755,7 @@ class ManimConfig(MutableMapping):
             "fullscreen",
             "use_projection_fill_shaders",
             "use_projection_stroke_shaders",
+            "multithread",
             "zero_pad",
             "enable_wireframe",
             "force_window",
@@ -967,6 +969,12 @@ class ManimConfig(MutableMapping):
         lambda self: self._d["no_latex_cleanup"],
         lambda self, val: self._set_boolean("no_latex_cleanup", val),
         doc="Prevents deletion of .aux, .dvi, and .log files produced by Tex and MathTex.",
+    )
+
+    multithread = property(
+        lambda self: self._d["multithread"],
+        lambda self, val: self._set_boolean("multithread", val),
+        doc="Render animations in parallel using multithreading (GIL-free C extensions).",
     )
 
     @property

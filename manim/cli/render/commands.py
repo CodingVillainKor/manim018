@@ -112,7 +112,12 @@ def render(
             try:
                 with tempconfig({}):
                     scene = SceneClass()
-                    scene.render()
+                    if config.multithread:
+                        from manim.utils.parallel_render import render_multithread
+
+                        render_multithread(scene, SceneClass, file)
+                    else:
+                        scene.render()
             except Exception:
                 error_console.print_exception()
                 sys.exit(1)

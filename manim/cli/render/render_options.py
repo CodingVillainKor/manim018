@@ -147,4 +147,10 @@ render_options = option_group(
         help="Use shaders for OpenGLVMobject stroke which are compatible with transformation matrices.",
         default=None,
     ),
+    option(
+        "--multithread",
+        is_flag=True,
+        default=None,
+        help="Render animations in parallel using multithreading (GIL-free C extensions).",
+    ),
 )
